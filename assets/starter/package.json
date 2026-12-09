@@ -1,0 +1,25 @@
+{
+  "name": "keynote-film-study",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "audio": "node make-audio.mjs",
+    "predev": "npm run audio",
+    "dev": "remotion studio src/index.tsx",
+    "prerender": "npm run audio",
+    "render": "remotion render src/index.tsx Margin out/demo.mp4",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.1",
+    "@remotion/cli": "4.0.484",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "remotion": "4.0.484"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.17",
+    "typescript": "6.0.3"
+  }
+}

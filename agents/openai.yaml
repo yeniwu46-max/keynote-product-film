@@ -1,0 +1,4 @@
+interface:
+  display_name: "Keynote Product Film · 软件发布片导演"
+  short_description: "把真实产品操作剪成有快慢、有阅读空间的发布片，从超大字开场到同一对象的回放收束。"
+  default_prompt: "使用 $keynote-product-film 为我的软件制作发布片。先复盘给定参考与产品状态，再设计实操分镜和静音可读的样段。"

@@ -1,0 +1,26 @@
+{
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "frames": 288,
+  "bpm": 125,
+  "accent": "#7547FF",
+  "product": "Margin",
+  "category": "A notebook for passages.",
+  "headline": [
+    "Keep",
+    "this line."
+  ],
+  "source": "Listening notes",
+  "note": "Interview 04",
+  "quote": "Leave room for the answer.",
+  "before": "Ask one question at a time.",
+  "after": "Give the speaker time to finish.",
+  "timing": {
+    "land": 80,
+    "press": 118,
+    "arrive": 154,
+    "outro": 217,
+    "hold": 247
+  }
+}
