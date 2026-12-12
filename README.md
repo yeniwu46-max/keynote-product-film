@@ -1,10 +1,20 @@
 # Keynote Product Film
 
-一个面向软件产品的发布片导演 skill。它从参考片和真实产品状态出发，帮你审片、选主操作、写可实拍的分镜，并用 Remotion 做出可以继续剪的工程。中文导演手册，英文原创样片。
+为软件制作有发布会感的演示片。用真实操作组织分镜，让光标带路，再用镜头把结果送到观众眼前。包含中文导演手册、逐帧分镜、可编辑的 React / Remotion 示例和验片工具。
 
-![原创样片：一句原文从笔记移动到收藏栏](assets/demo.gif)
+**[观看 1080p 60 fps 有声版](https://raw.githubusercontent.com/yeniwu46-max/keynote-product-film/v1.1.0/assets/demo.mp4)** · [下载 4K 60 fps 母版](https://github.com/yeniwu46-max/keynote-product-film/releases/download/v1.1.0/Margin-4K60.mp4) · [下载完整 Skill](https://github.com/yeniwu46-max/keynote-product-film/releases/download/v1.1.0/keynote-product-film.zip)
 
-**Margin** 是虚构的笔记软件。9.6 秒里，开场的大字落成文档标题，鼠标点下 *Pin passage*，原文进入右栏，计数在抵达时从 0 变成 1。画面、文案和合成配乐专为这个示例制作。[播放有声 MP4](assets/demo.mp4)
+[![Margin 动态预览。光标选中原文，摘录卡飞入收藏栏，折叠成书签。](assets/demo.gif)](https://raw.githubusercontent.com/yeniwu46-max/keynote-product-film/v1.1.0/assets/demo.mp4)
+
+**Margin** 是为这个示例设计的虚构笔记软件。16 秒里，镜头穿过 LINE. 的字母 I，光标打开笔记、拖选原话、点击收藏。摘录卡带着原句飞进右栏，计数从 0 滚到 1，最后卡片折成品牌书签。网页动图静音，点击上图可打开带有原创立体声配乐的高清版。
+
+| 想复刻哪一段 | 直接看实现 | 导演笔记 |
+|---|---|---|
+| 越框大字和穿字 | [KineticText](assets/starter/src/components/KineticText.tsx) · [TextMaskReveal](assets/starter/src/components/TextMaskReveal.tsx) | [字效与遮罩](references/typography.md) |
+| 圆角透视窗口与鼠标拖选 | [FloatingWindow](assets/starter/src/components/FloatingWindow.tsx) · [SmartCursor](assets/starter/src/components/SmartCursor.tsx) | [鼠标动作](references/cursor-motion.md) |
+| 飞行卡片与回到全貌 | [CameraRig](assets/starter/src/components/CameraRig.tsx) · [SharedElement](assets/starter/src/components/SharedElement.tsx) | [镜头运动](references/camera-motion.md) |
+| 卡片收成书签 | [LogoMorph](assets/starter/src/components/LogoMorph.tsx) | [分镜取舍](references/directing.md) |
+| 音乐、点击和飞行声 | [make-audio.mjs](assets/starter/make-audio.mjs) | [声音设计](references/sound-design.md) |
 
 ## 先看现有片子哪里不够好
 
@@ -36,27 +46,25 @@ npm ci
 npm run dev
 ```
 
-在 Studio 里选 **Margin** 并拖动时间线。修改产品名、主色、原文、点击帧和停留时间后，渲染出 `out/demo.mp4`。声音由本地脚本随启动或渲染自动生成；修改音频节拍后可重启 Studio 以刷新音轨。
+在 Studio 中选择 **Margin**。声音由本地脚本自动生成。修改节拍或关键帧后，重新启动 Studio 以刷新声音。在 assets/starter 下运行以下命令。
 
 ```sh
 npm run typecheck
 npm run render
+npm run master
 ```
 
-| 想改什么 | 从哪里改 |
-|---|---|
-| 产品、标题、摘录、品牌色、帧率、动作落点 | [film.json](assets/starter/src/film.json) |
-| 排版、真实截图或录像、镜头、光标与状态转场 | [Film.tsx](assets/starter/src/Film.tsx) |
-| 和弦、节拍、按压声、结果落位声 | [make-audio.mjs](assets/starter/make-audio.mjs) |
+- `render` 输出 1920 × 1080 的 `out/demo.mp4`。使用 `master` 可在合成阶段以两倍尺寸渲染，输出 3840 × 2160 的 `out/Margin-4K60.mp4`。两者均为 60 fps，960 帧。
+- 在 [film.json](assets/starter/src/film.json) 里换产品名、品牌色、开场前两个词、原文两行与主要动作时间。最后一个词 LINE. 是 [TextMaskReveal](assets/starter/src/components/TextMaskReveal.tsx) 中手工绘制的轮廓，改它时请同步调整镜头中心和开口。
+- [Notebook](assets/starter/src/scenes/Notebook.tsx) 编排场景与鼠标轨迹。将演示改为自己的产品时，先对齐真实点击坐标，再修改取景、字幕和阅读时间。固定布局按 1920 × 1080 的逻辑画布设计，导出尺寸用渲染比例调整。
+- 从 v1.0.0 迁移请参考[旧版示例](https://github.com/yeniwu46-max/keynote-product-film/tree/v1.0.0/assets/starter)。新版使用 60 fps，摘录分成两行，动作时间和旧版有所区别。保留旧工程并把自己的文案迁到新配置。
 
-例片按 1280 × 720、30 fps 编排。将它扩为完整产品片时，为新功能增加镜头，并重新确定音乐、事实来源与阅读时长。客户端缺的素材记入采集表，重建的界面在交付映射里注明。
+### 核对成片
 
-### 检查实际导出
-
-安装 Python 3.9+ 和带 `ffprobe` 的 FFmpeg。在仓库根目录运行以下命令。脚本完整解码视频和首条音轨，核对指定规格并测量音频真峰值。在有声和静音模式分别用 `--audio audible` 和 `--audio none`。规格不符会返回非零退出码。
+安装 Python 3.9+ 和带 ffprobe 的 FFmpeg。在仓库根目录运行以下命令。脚本完整解码视频和首条音轨，核对规格并测量真峰值。视觉检查见[验片工作纸](references/quality-check.md)。
 
 ```sh
-python scripts/audit_video.py assets/demo.mp4 --size 1280x720 --fps 30 --frames 288 --audio audible
+python scripts/audit_video.py assets/demo.mp4 --size 1920x1080 --fps 60 --frames 960 --audio audible
 ```
 
 ## 开源与署名

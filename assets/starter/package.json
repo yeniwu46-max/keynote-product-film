@@ -1,6 +1,6 @@
 {
   "name": "keynote-film-study",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "license": "MIT",
   "scripts": {
@@ -8,7 +8,9 @@
     "predev": "npm run audio",
     "dev": "remotion studio src/index.tsx",
     "prerender": "npm run audio",
-    "render": "remotion render src/index.tsx Margin out/demo.mp4",
+    "render": "remotion render src/index.tsx Margin out/demo.mp4 --crf=15 --jpeg-quality=98",
+    "premaster": "npm run audio",
+    "master": "remotion render src/index.tsx Margin out/Margin-4K60.mp4 --scale=2 --crf=15 --jpeg-quality=98 --concurrency=2",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
